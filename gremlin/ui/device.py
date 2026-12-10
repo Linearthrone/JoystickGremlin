@@ -19,6 +19,7 @@ from PySide6 import (
 )
 
 import dill
+import gremlin.ui.hotas_layout  # noqa: F401
 import gremlin.ui.type_aliases as ta
 from gremlin import (
     common,
@@ -30,6 +31,10 @@ from gremlin import (
 )
 from gremlin.config import Configuration
 from gremlin.error import GremlinError
+from gremlin.hotas_layout import (
+    linear_index,
+    matches,
+)
 from gremlin.input_cache import DeviceDatabase
 from gremlin.logical_device import LogicalDevice
 from gremlin.profile import InputItem
@@ -457,6 +462,38 @@ class Device(QtCore.QAbstractListModel):
             case _:
                 return ""
 
+    @QtCore.Slot(str, int, result=int)
+    def linearIndex(self, input_type: str, input_id: int) -> int:
+        """Returns the list row for an axis index or a 1-based button or hat.
+
+        Args:
+            input_type: "axis", "button", or "hat"
+            input_id: DirectInput axis index, or 1-based button or hat number
+
+        Returns:
+            Linear row, or -1 when this device has no such input
+        """
+        if self._device is None:
+            return -1
+        axes = [
+            self._device.axis_map[index].axis_index
+            for index in range(self._device.axis_count)
+        ]
+        return linear_index(
+            axes,
+            self._device.button_count,
+            self._device.hat_count,
+            input_type,
+            input_id,
+        )
+
+    def _hotas_layout_available(self) -> bool:
+        if self._device is None:
+            return False
+        return matches(
+            self._device.name, self._device.vendor_id, self._device.product_id
+        )
+
     @QtCore.Slot(int, result=InputIdentifier)
     def inputIdentifier(self, index: int) -> InputIdentifier:
         """Returns the InputIdentifier for input with the specified index.
@@ -502,6 +539,9 @@ class Device(QtCore.QAbstractListModel):
         return self.roles
 
     guid = QtCore.Property(str, fget=_get_guid, fset=_set_guid, notify=deviceChanged)
+    hotasLayoutAvailable = QtCore.Property(
+        bool, fget=_hotas_layout_available, notify=deviceChanged
+    )
 
 
 @ta.QmlElement

@@ -1,0 +1,495 @@
+﻿<?xml version="1.0" ?>
+<profile version="17">
+    <inputs>
+        <input>
+            <device-id>f0af472f-8e17-493b-a1eb-7333ee8543f2</device-id>
+            <input-type>button</input-type>
+            <mode>Default</mode>
+            <input-id>1</input-id>
+            <root-action>7156766d-6fd7-421b-962b-490969e6b8da</root-action>
+        </input>
+        <input>
+            <device-id>f0af472f-8e17-493b-a1eb-7333ee8543f2</device-id>
+            <input-type>button</input-type>
+            <mode>Default</mode>
+            <input-id>4</input-id>
+            <root-action>30d798a9-cb23-4084-a1e9-edc95079afb4</root-action>
+        </input>
+    </inputs>
+    <settings>
+        <startup-mode>Default</startup-mode>
+        <macro-default-delay>0.05</macro-default-delay>
+    </settings>
+    <logical-device>
+        <input>
+            <input-type>axis</input-type>
+            <input-id>1</input-id>
+            <label>Input Axis 1</label>
+        </input>
+        <input>
+            <input-type>axis</input-type>
+            <input-id>2</input-id>
+            <label>Input Axis 2</label>
+        </input>
+        <input>
+            <input-type>axis</input-type>
+            <input-id>3</input-id>
+            <label>Input Axis 3</label>
+        </input>
+        <input>
+            <input-type>axis</input-type>
+            <input-id>4</input-id>
+            <label>Input Axis 4</label>
+        </input>
+        <input>
+            <input-type>axis</input-type>
+            <input-id>11</input-id>
+            <label>Output Axis 1</label>
+        </input>
+        <input>
+            <input-type>axis</input-type>
+            <input-id>12</input-id>
+            <label>Output Axis 2</label>
+        </input>
+        <input>
+            <input-type>axis</input-type>
+            <input-id>13</input-id>
+            <label>Output Axis 3</label>
+        </input>
+        <input>
+            <input-type>axis</input-type>
+            <input-id>14</input-id>
+            <label>Output Axis 4</label>
+        </input>
+        <input>
+            <input-type>button</input-type>
+            <input-id>4</input-id>
+            <label>Button gestures 0.15 - short: out_tap_short, double: out_tap_double</label>
+        </input>
+        <input>
+            <input-type>button</input-type>
+            <input-id>1</input-id>
+            <label>Button gestures 0.30/0.15 - short: out_short, long: out_long, double: out_double, pinky: out_pinky, pinky+shift: out_both, shift: out_shift</label>
+        </input>
+        <input>
+            <input-type>button</input-type>
+            <input-id>15</input-id>
+            <label>out_both</label>
+        </input>
+        <input>
+            <input-type>button</input-type>
+            <input-id>13</input-id>
+            <label>out_double</label>
+        </input>
+        <input>
+            <input-type>button</input-type>
+            <input-id>12</input-id>
+            <label>out_long</label>
+        </input>
+        <input>
+            <input-type>button</input-type>
+            <input-id>14</input-id>
+            <label>out_pinky</label>
+        </input>
+        <input>
+            <input-type>button</input-type>
+            <input-id>16</input-id>
+            <label>out_shift</label>
+        </input>
+        <input>
+            <input-type>button</input-type>
+            <input-id>11</input-id>
+            <label>out_short</label>
+        </input>
+        <input>
+            <input-type>button</input-type>
+            <input-id>18</input-id>
+            <label>out_tap_double</label>
+        </input>
+        <input>
+            <input-type>button</input-type>
+            <input-id>17</input-id>
+            <label>out_tap_short</label>
+        </input>
+        <input>
+            <input-type>button</input-type>
+            <input-id>2</input-id>
+            <label>pinky</label>
+        </input>
+        <input>
+            <input-type>button</input-type>
+            <input-id>3</input-id>
+            <label>shift</label>
+        </input>
+        <input>
+            <input-type>hat</input-type>
+            <input-id>1</input-id>
+            <label>Input Hat 1</label>
+        </input>
+        <input>
+            <input-type>hat</input-type>
+            <input-id>2</input-id>
+            <label>Input Hat 2</label>
+        </input>
+        <input>
+            <input-type>hat</input-type>
+            <input-id>3</input-id>
+            <label>Input Hat 3</label>
+        </input>
+        <input>
+            <input-type>hat</input-type>
+            <input-id>4</input-id>
+            <label>Input Hat 4</label>
+        </input>
+        <input>
+            <input-type>hat</input-type>
+            <input-id>11</input-id>
+            <label>Output Hat 1</label>
+        </input>
+        <input>
+            <input-type>hat</input-type>
+            <input-id>12</input-id>
+            <label>Output Hat 2</label>
+        </input>
+        <input>
+            <input-type>hat</input-type>
+            <input-id>13</input-id>
+            <label>Output Hat 3</label>
+        </input>
+        <input>
+            <input-type>hat</input-type>
+            <input-id>14</input-id>
+            <label>Output Hat 4</label>
+        </input>
+    </logical-device>
+    <library>
+        <action id="7156766d-6fd7-421b-962b-490969e6b8da" type="root">
+            <actions>
+                <action-id>846cf748-6406-418f-b7e9-df1afe928f8f</action-id>
+            </actions>
+            <property type="input_type">
+                <name>input-type</name>
+                <value>button</value>
+            </property>
+            <property type="string">
+                <name>action-label</name>
+                <value>Root</value>
+            </property>
+            <property type="activation-mode">
+                <name>activation-mode</name>
+                <value>disallowed</value>
+            </property>
+        </action>
+        <action id="846cf748-6406-418f-b7e9-df1afe928f8f" type="button-gestures">
+            <short-actions>
+                <action-id>f908ce15-5a89-428d-974a-32e1565bd63d</action-id>
+            </short-actions>
+            <long-actions>
+                <action-id>d271752a-c6fa-4ddf-b809-aeb0e427e2c2</action-id>
+            </long-actions>
+            <double-actions>
+                <action-id>c2f55037-9ced-46fc-b062-f683ae1ce084</action-id>
+            </double-actions>
+            <property type="float">
+                <name>long-threshold</name>
+                <value>0.3</value>
+            </property>
+            <property type="float">
+                <name>double-threshold</name>
+                <value>0.15</value>
+            </property>
+            <layer>
+                <modifier>
+                    <property type="string">
+                        <name>kind</name>
+                        <value>logical</value>
+                    </property>
+                    <property type="int">
+                        <name>button-id</name>
+                        <value>2</value>
+                    </property>
+                </modifier>
+                <short-actions>
+                    <action-id>fdbec410-472e-41bd-9df8-c1636f632e17</action-id>
+                </short-actions>
+                <long-actions/>
+                <double-actions/>
+            </layer>
+            <layer>
+                <modifier>
+                    <property type="string">
+                        <name>kind</name>
+                        <value>logical</value>
+                    </property>
+                    <property type="int">
+                        <name>button-id</name>
+                        <value>2</value>
+                    </property>
+                </modifier>
+                <modifier>
+                    <property type="string">
+                        <name>kind</name>
+                        <value>logical</value>
+                    </property>
+                    <property type="int">
+                        <name>button-id</name>
+                        <value>3</value>
+                    </property>
+                </modifier>
+                <short-actions>
+                    <action-id>3128ff40-f634-4b21-895a-68ca96565250</action-id>
+                </short-actions>
+                <long-actions/>
+                <double-actions/>
+            </layer>
+            <layer>
+                <modifier>
+                    <property type="string">
+                        <name>kind</name>
+                        <value>logical</value>
+                    </property>
+                    <property type="int">
+                        <name>button-id</name>
+                        <value>3</value>
+                    </property>
+                </modifier>
+                <short-actions>
+                    <action-id>eb872fc5-abad-4eea-b830-129bec540bf2</action-id>
+                </short-actions>
+                <long-actions/>
+                <double-actions/>
+            </layer>
+            <property type="string">
+                <name>action-label</name>
+                <value>Button gestures</value>
+            </property>
+            <property type="activation-mode">
+                <name>activation-mode</name>
+                <value>disallowed</value>
+            </property>
+        </action>
+        <action id="f908ce15-5a89-428d-974a-32e1565bd63d" type="map-to-logical-device">
+            <property type="int">
+                <name>logical-input-id</name>
+                <value>11</value>
+            </property>
+            <property type="input_type">
+                <name>logical-input-type</name>
+                <value>button</value>
+            </property>
+            <property type="bool">
+                <name>button-inverted</name>
+                <value>False</value>
+            </property>
+            <property type="string">
+                <name>action-label</name>
+                <value>Map to Logical Device</value>
+            </property>
+            <property type="activation-mode">
+                <name>activation-mode</name>
+                <value>both</value>
+            </property>
+        </action>
+        <action id="d271752a-c6fa-4ddf-b809-aeb0e427e2c2" type="map-to-logical-device">
+            <property type="int">
+                <name>logical-input-id</name>
+                <value>12</value>
+            </property>
+            <property type="input_type">
+                <name>logical-input-type</name>
+                <value>button</value>
+            </property>
+            <property type="bool">
+                <name>button-inverted</name>
+                <value>False</value>
+            </property>
+            <property type="string">
+                <name>action-label</name>
+                <value>Map to Logical Device</value>
+            </property>
+            <property type="activation-mode">
+                <name>activation-mode</name>
+                <value>both</value>
+            </property>
+        </action>
+        <action id="c2f55037-9ced-46fc-b062-f683ae1ce084" type="map-to-logical-device">
+            <property type="int">
+                <name>logical-input-id</name>
+                <value>13</value>
+            </property>
+            <property type="input_type">
+                <name>logical-input-type</name>
+                <value>button</value>
+            </property>
+            <property type="bool">
+                <name>button-inverted</name>
+                <value>False</value>
+            </property>
+            <property type="string">
+                <name>action-label</name>
+                <value>Map to Logical Device</value>
+            </property>
+            <property type="activation-mode">
+                <name>activation-mode</name>
+                <value>both</value>
+            </property>
+        </action>
+        <action id="fdbec410-472e-41bd-9df8-c1636f632e17" type="map-to-logical-device">
+            <property type="int">
+                <name>logical-input-id</name>
+                <value>14</value>
+            </property>
+            <property type="input_type">
+                <name>logical-input-type</name>
+                <value>button</value>
+            </property>
+            <property type="bool">
+                <name>button-inverted</name>
+                <value>False</value>
+            </property>
+            <property type="string">
+                <name>action-label</name>
+                <value>Map to Logical Device</value>
+            </property>
+            <property type="activation-mode">
+                <name>activation-mode</name>
+                <value>both</value>
+            </property>
+        </action>
+        <action id="3128ff40-f634-4b21-895a-68ca96565250" type="map-to-logical-device">
+            <property type="int">
+                <name>logical-input-id</name>
+                <value>15</value>
+            </property>
+            <property type="input_type">
+                <name>logical-input-type</name>
+                <value>button</value>
+            </property>
+            <property type="bool">
+                <name>button-inverted</name>
+                <value>False</value>
+            </property>
+            <property type="string">
+                <name>action-label</name>
+                <value>Map to Logical Device</value>
+            </property>
+            <property type="activation-mode">
+                <name>activation-mode</name>
+                <value>both</value>
+            </property>
+        </action>
+        <action id="eb872fc5-abad-4eea-b830-129bec540bf2" type="map-to-logical-device">
+            <property type="int">
+                <name>logical-input-id</name>
+                <value>16</value>
+            </property>
+            <property type="input_type">
+                <name>logical-input-type</name>
+                <value>button</value>
+            </property>
+            <property type="bool">
+                <name>button-inverted</name>
+                <value>False</value>
+            </property>
+            <property type="string">
+                <name>action-label</name>
+                <value>Map to Logical Device</value>
+            </property>
+            <property type="activation-mode">
+                <name>activation-mode</name>
+                <value>both</value>
+            </property>
+        </action>
+        <action id="30d798a9-cb23-4084-a1e9-edc95079afb4" type="root">
+            <actions>
+                <action-id>ba69848b-845b-4781-b3f9-b0ad97005a18</action-id>
+            </actions>
+            <property type="input_type">
+                <name>input-type</name>
+                <value>button</value>
+            </property>
+            <property type="string">
+                <name>action-label</name>
+                <value>Root</value>
+            </property>
+            <property type="activation-mode">
+                <name>activation-mode</name>
+                <value>disallowed</value>
+            </property>
+        </action>
+        <action id="ba69848b-845b-4781-b3f9-b0ad97005a18" type="button-gestures">
+            <short-actions>
+                <action-id>4770b3b9-2867-4064-b6e5-7f5e7b39cf7b</action-id>
+            </short-actions>
+            <long-actions/>
+            <double-actions>
+                <action-id>601867ce-0e21-4d6e-80f6-659763662d18</action-id>
+            </double-actions>
+            <property type="float">
+                <name>long-threshold</name>
+                <value>0.5</value>
+            </property>
+            <property type="float">
+                <name>double-threshold</name>
+                <value>0.15</value>
+            </property>
+            <property type="string">
+                <name>action-label</name>
+                <value>Button gestures</value>
+            </property>
+            <property type="activation-mode">
+                <name>activation-mode</name>
+                <value>disallowed</value>
+            </property>
+        </action>
+        <action id="4770b3b9-2867-4064-b6e5-7f5e7b39cf7b" type="map-to-logical-device">
+            <property type="int">
+                <name>logical-input-id</name>
+                <value>17</value>
+            </property>
+            <property type="input_type">
+                <name>logical-input-type</name>
+                <value>button</value>
+            </property>
+            <property type="bool">
+                <name>button-inverted</name>
+                <value>False</value>
+            </property>
+            <property type="string">
+                <name>action-label</name>
+                <value>Map to Logical Device</value>
+            </property>
+            <property type="activation-mode">
+                <name>activation-mode</name>
+                <value>both</value>
+            </property>
+        </action>
+        <action id="601867ce-0e21-4d6e-80f6-659763662d18" type="map-to-logical-device">
+            <property type="int">
+                <name>logical-input-id</name>
+                <value>18</value>
+            </property>
+            <property type="input_type">
+                <name>logical-input-type</name>
+                <value>button</value>
+            </property>
+            <property type="bool">
+                <name>button-inverted</name>
+                <value>False</value>
+            </property>
+            <property type="string">
+                <name>action-label</name>
+                <value>Map to Logical Device</value>
+            </property>
+            <property type="activation-mode">
+                <name>activation-mode</name>
+                <value>both</value>
+            </property>
+        </action>
+    </library>
+    <modes>
+        <mode>Default</mode>
+    </modes>
+    <scripts/>
+    <devices/>
+</profile>

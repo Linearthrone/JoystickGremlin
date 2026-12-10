@@ -12,12 +12,16 @@ import Kobold.Foundation
 // to the slot's group.
 Item {
     id: root
-    objectName: "slotHeader_" + root.label
 
     property string label: ""
+    // Object name of the header. Defaults to the visible label so existing
+    // slots stay addressable, and can differ when several slots share a label.
+    property string headerName: label
     property var actionNames: []
 
     signal actionRequested(string name)
+
+    objectName: "slotHeader_" + root.headerName
 
     implicitHeight: Metrics.controlHeight
 

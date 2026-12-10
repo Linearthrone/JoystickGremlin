@@ -69,6 +69,12 @@
         },
         {
             "vendor_id": 1103,
+            "product_id": 46732,
+            "name": "T.Flight Hotas One",
+            "mapping": "tm_tflight_hotas_one"
+        },
+        {
+            "vendor_id": 1103,
             "product_id": 45937,
             "name": "T-LCM PEDALS",
             "mapping": "t_lcm_pedals"
@@ -433,6 +439,29 @@
             "Axis 1": "Toe Brake Left",
             "Axis 2": "Toe Brake Right",
             "Axis 3": "Yaw"
+        },
+        "tm_tflight_hotas_one": {
+            "Axis 1": "Stick roll",
+            "Axis 2": "Stick pitch",
+            "Axis 3": "Throttle",
+            "Axis 6": "Stick twist",
+            "Axis 7": "Throttle rocker",
+            "Button 1": "Trigger",
+            "Button 2": "Thumb",
+            "Button 3": "Side",
+            "Button 4": "Index",
+            "Button 5": "Throttle X",
+            "Button 6": "Throttle A",
+            "Button 7": "Throttle B",
+            "Button 8": "Throttle Y",
+            "Button 9": "Throttle 9",
+            "Button 10": "Throttle 10",
+            "Button 11": "Menu",
+            "Button 12": "View",
+            "Button 13": "Button 13",
+            "Button 14": "Button 14",
+            "Button 15": "Button 15",
+            "Hat 1": "POV hat"
         },
         "tm_t16000m": {
             "Axis 1": "X Axis",

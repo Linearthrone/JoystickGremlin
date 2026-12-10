@@ -23,6 +23,7 @@ from gremlin import (
     common,
     device_initialization,
     event_handler,
+    plugin_manager,
     shared_state,
     swap_devices,
     tree,
@@ -560,6 +561,36 @@ class InputItemModel(QtCore.QAbstractListModel):
         self.endInsertRows()
         self.sequencesChanged.emit()
         signal.inputItemChanged.emit(self._enumeration_index)
+
+    @QtCore.Slot()
+    def addGestureMapping(self) -> None:
+        """Adds an action sequence whose only action is Button gestures."""
+        action = plugin_manager.PluginManager().create_instance(
+            "Button gestures", self._input_item.input_type
+        )
+        if action is None:
+            return
+        self.beginInsertRows(QtCore.QModelIndex(), self.rowCount(), self.rowCount())
+        root = self._input_item.add_action_sequence()
+        root.insert_action(action, "children")
+        self.endInsertRows()
+        self.sequencesChanged.emit()
+        signal.inputItemChanged.emit(self._enumeration_index)
+
+    def _input_type_name(self) -> str:
+        return InputType.to_string(self._input_item.input_type)
+
+    def _has_gesture_mapping(self) -> bool:
+        for root in self._input_item.action_sequences:
+            for child in root.children:
+                if child.tag == "button-gestures":
+                    return True
+        return False
+
+    inputType = QtCore.Property(str, fget=_input_type_name, notify=sequencesChanged)
+    hasGestureMapping = QtCore.Property(
+        bool, fget=_has_gesture_mapping, notify=sequencesChanged
+    )
 
     @QtCore.Slot(ActionSequenceModel)
     def deleteActionSequence(self, sequence: ActionSequenceModel) -> None:

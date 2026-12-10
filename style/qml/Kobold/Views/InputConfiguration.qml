@@ -61,6 +61,39 @@ Item {
         anchors.fill: parent
         anchors.topMargin: Metrics.gapM
 
+        readonly property bool _gestureInput: _root.inputItemModel !== null &&
+            (_root.inputItemModel.inputType === "button" ||
+             _root.inputItemModel.inputType === "key")
+
+        // Puts short press, long press, double tap, and modifiers one click away
+        // on button and keyboard inputs.
+        Button {
+            objectName: "addGestureMappingButton"
+
+            visible: _content._gestureInput && !_root.inputItemModel.hasGestureMapping
+            Layout.fillWidth: true
+            Layout.leftMargin: Metrics.gapM
+            Layout.rightMargin: Metrics.gapM
+
+            text: "Add button gestures"
+            icon.name: "plus"
+
+            onClicked: () => { _root.inputItemModel.addGestureMapping() }
+        }
+
+        Label {
+            visible: _content._gestureInput && _root.inputItemModel.hasGestureMapping
+            Layout.fillWidth: true
+            Layout.leftMargin: Metrics.gapM
+            Layout.rightMargin: Metrics.gapM
+
+            text: "Short press, long press, double tap, and modifier layers " +
+                  "are set up on this control."
+            wrapMode: Text.WordWrap
+            color: Theme.fgMuted
+            font.pixelSize: Metrics.textDetail
+        }
+
         // Visualizes all action sequences associated with this input.
         ScrollList {
             id: _listView
