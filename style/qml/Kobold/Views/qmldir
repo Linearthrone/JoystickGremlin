@@ -3,6 +3,7 @@ import Kobold.Composites
 Helpers helpers.js
 ActionSequence        ActionSequence.qml
 DeviceInputList       DeviceInputList.qml
+HotasLayout           HotasLayout.qml
 KeyboardInputList     KeyboardInputList.qml
 LogicalDevice         LogicalDevice.qml
 InputButton           InputButton.qml

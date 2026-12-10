@@ -18,6 +18,7 @@ Rectangle {
     color: Theme.bgAlt
 
     property Device device
+    property bool _showLayout: false
 
     // Sychronize input selection when the underlying device changes.
     Connections {
@@ -39,11 +40,50 @@ Rectangle {
         }
     }
 
+    ColumnLayout {
+        id: _layoutToggle
+
+        visible: device.hotasLayoutAvailable
+        anchors.left: parent.left
+        anchors.right: parent.right
+        anchors.top: parent.top
+        anchors.margins: Metrics.gapM
+        spacing: Metrics.gapS
+
+        Button {
+            objectName: "hotasLayoutButton"
+
+            Layout.fillWidth: true
+            text: _root._showLayout ? "Show input list" : "Show stick layout"
+            onClicked: () => { _root._showLayout = !_root._showLayout }
+        }
+    }
+
+    HotasLayout {
+        id: _hotasLayout
+
+        visible: _root._showLayout && device.hotasLayoutAvailable
+        anchors.left: parent.left
+        anchors.right: parent.right
+        anchors.top: _layoutToggle.bottom
+        anchors.bottom: parent.bottom
+        anchors.topMargin: Metrics.gapS
+
+        device: _root.device
+        selectedIndex: _inputList.currentIndex
+
+        onControlActivated: (index) => { _inputList.currentIndex = index }
+    }
+
     // List of all the inputs available on the device.
     ScrollList {
         id: _inputList
 
-        anchors.fill: parent
+        visible: !_hotasLayout.visible
+        anchors.left: parent.left
+        anchors.right: parent.right
+        anchors.bottom: parent.bottom
+        anchors.top: device.hotasLayoutAvailable ? _layoutToggle.bottom : parent.top
         anchors.leftMargin: Metrics.gapM
         anchors.topMargin: Metrics.gapM
 

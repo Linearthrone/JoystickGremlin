@@ -179,19 +179,28 @@ def update_action_priorities() -> None:
         priorities = cfg.value(*key)
     priority_names = [v[0] for v in priorities]
 
-    # Obtain the list of currently available plugins with an alphabetical
-    # order for all but the most important actions.
-    priority_actions = ["Map to vJoy", "Macro", "Response Curve"]
-    plugin_names = [
-        p.name for p in gremlin.plugin_manager.PluginManager().repository.values()
+    # Obtain the list of currently available plugins. The named actions stay
+    # at the front when they are first added; everything else is alphabetical.
+    priority_actions = [
+        "Button gestures",
+        "Map to vJoy",
+        "Macro",
+        "Response Curve",
     ]
-    plugin_names = [n for n in priority_actions if n in plugin_names] + sorted(
-        [n for n in plugin_names if n not in priority_actions]
-    )
+    plugin_names = {
+        p.name for p in gremlin.plugin_manager.PluginManager().repository.values()
+    }
 
-    for tag in plugin_names:
+    for index, tag in enumerate(priority_actions):
+        if tag in plugin_names and tag not in priority_names:
+            insert_at = min(index, len(priorities))
+            priorities.insert(insert_at, (tag, True))
+            priority_names.insert(insert_at, tag)
+
+    for tag in sorted(plugin_names - set(priority_actions)):
         if tag not in priority_names:
             priorities.append((tag, True))
+            priority_names.append(tag)
     to_delete = []
     for i, tag in enumerate(priority_names):
         if tag not in plugin_names:

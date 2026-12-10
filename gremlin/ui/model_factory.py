@@ -25,6 +25,7 @@ from gremlin.ui.device import (
     LogicalDeviceSelectorModel,
     VJoyDevices,
 )
+from gremlin.ui.hotas_layout import HotasLayoutModel
 from gremlin.ui.log_viewer import LogSource
 from gremlin.ui.option import (
     ActionSequenceOrdering,
@@ -58,6 +59,18 @@ class ModelFactory(QtCore.QObject):
     @QtCore.Slot(QtCore.QObject, result=VJoyDevices)
     def vjoyDevices(self, parent: QtCore.QObject) -> VJoyDevices:
         return VJoyDevices(parent)
+
+    @QtCore.Slot(QtCore.QObject, result=HotasLayoutModel)
+    def hotasLayoutModel(self, parent: QtCore.QObject) -> HotasLayoutModel:
+        """Creates the T.Flight HOTAS One layout model.
+
+        Args:
+            parent: QML item that owns the model
+
+        Returns:
+            Layout model parented to that item
+        """
+        return HotasLayoutModel(parent)
 
     @QtCore.Slot(QtCore.QObject, result=LogicalDeviceSelectorModel)
     def logicalDeviceSelectorModel(
